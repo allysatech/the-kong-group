@@ -931,7 +931,7 @@ textarea:focus-visible {
 }
 
 .careers-home-section__heading {
-  margin-top: 14px;
+  margin-top: 0;
   font-family: var(--font-heading);
   font-size: clamp(42px, 4.8vw, 72px);
   line-height: 0.95;

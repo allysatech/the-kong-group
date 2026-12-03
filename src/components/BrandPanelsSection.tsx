@@ -57,8 +57,6 @@ export const BrandPanelsSection: React.FC = () => {
       aria-labelledby="brands-heading"
     >
       <div className="brands-section__inner">
-        <p className="brands-section__mobile-eyebrow">03 / OUR BRANDS</p>
-
         <h2
           id="brands-heading"
           ref={headingRef}

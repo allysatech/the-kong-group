@@ -57,7 +57,6 @@ export const CareersSection: React.FC<CareersSectionProps> = ({
     >
       <div className="careers-home-section__inner">
         <div ref={copyColRef} className="careers-home-section__copy-col">
-          <p className="careers-home-section__eyebrow">04 / CAREERS</p>
           <h2
             id="careers-home-heading"
             className="careers-home-section__heading"

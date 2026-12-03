@@ -83,8 +83,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onMeetFamily }) => {
       aria-labelledby="about-heading"
     >
       <div className="about-section__inner">
-        <p className="about-section__eyebrow">02 / ABOUT THE KONG GROUP</p>
-
         <h2 id="about-heading" ref={headingRef} className="about-section__heading">
           ABOUT US
         </h2>

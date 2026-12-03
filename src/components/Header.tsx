@@ -122,6 +122,10 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
+  const logoSrc = isLightSurface
+    ? '/assets/logo/the-kong-group-logo.png'
+    : '/assets/logo/the-kong-group-logo-white.png';
+
   const showWordmarkOnDesktop =
     currentPath.startsWith('/careers') || scrolled;
 
@@ -145,10 +149,15 @@ export const Header: React.FC<HeaderProps> = ({
           }}
           aria-label="The Kong Group — Return to home"
         >
-          <span className="glass-nav__wordmark">
-            <span>THE KONG</span>
-            <span>GROUP</span>
-          </span>
+          <img
+            src={logoSrc}
+            width={807}
+            height={487}
+            alt="The Kong Group"
+            className="glass-nav__logo"
+            decoding="sync"
+            draggable={false}
+          />
         </a>
 
         <nav className="glass-nav__capsule-wrap" aria-label="Primary navigation">
@@ -193,15 +202,23 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="glass-nav__mobile-bar">
         <a
           href="/"
-          className="glass-nav__mobile-wordmark"
+          className="glass-nav__mobile-brand"
+          aria-label="The Kong Group — Return to home"
           onClick={(e) => {
             e.preventDefault();
             setMenuOpen(false);
             onNavigate('/', 'home');
           }}
         >
-          <span>THE KONG</span>
-          <span>GROUP</span>
+          <img
+            src={logoSrc}
+            width={807}
+            height={487}
+            alt="The Kong Group"
+            className="glass-nav__logo glass-nav__logo--mobile"
+            decoding="sync"
+            draggable={false}
+          />
         </a>
 
         <button

@@ -1,243 +1,274 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BRANDS, NAV_ITEMS } from '../data/brands';
+import { BRANDS, NAV_ITEMS, NavItem } from '../data/brands';
 
-export const Header: React.FC = () => {
+export type ActiveNavKey = 'HOME' | 'ABOUT' | 'OUR BRANDS' | 'CAREERS';
+
+interface HeaderProps {
+  currentPath: string;
+  onNavigate: (path: string, sectionId?: string) => void;
+  lightSurfaceOverride?: boolean;
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  currentPath,
+  onNavigate,
+  lightSurfaceOverride = false,
+}) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openedViaKeyboard, setOpenedViaKeyboard] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const menuPanelRef = useRef<HTMLDivElement>(null);
-  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const [activeKey, setActiveKey] = useState<ActiveNavKey>(
+    currentPath.startsWith('/careers') ? 'CAREERS' : 'HOME'
+  );
+  const [isLightSurface, setIsLightSurface] = useState(lightSurfaceOverride);
+  const [indicatorStyle, setIndicatorStyle] = useState<{
+    left: number;
+    width: number;
+    opacity: number;
+  }>({ left: 0, width: 0, opacity: 0 });
 
-  const regularLinks = NAV_ITEMS.filter((item) => item.variant !== 'primary');
-  const primaryCta = NAV_ITEMS.find((item) => item.variant === 'primary');
-
-  const closeMenu = (returnFocus = false) => {
-    setMenuOpen(false);
-    setOpenedViaKeyboard(false);
-    if (returnFocus) {
-      requestAnimationFrame(() => {
-        menuButtonRef.current?.focus();
-      });
-    }
-  };
-
-  const toggleMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
-    const isKeyboard = event.detail === 0;
-    setOpenedViaKeyboard(isKeyboard);
-    setMenuOpen((prev) => !prev);
-  };
+  const capsuleRef = useRef<HTMLDivElement>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
+    if (currentPath.startsWith('/careers')) {
+      setActiveKey('CAREERS');
+      setIsLightSurface(
+        currentPath.startsWith('/careers/apply') || lightSurfaceOverride
+      );
+      return;
+    }
+
+    setIsLightSurface(false);
+
     const onScroll = () => {
-      setScrolled(window.scrollY > 12);
+      const y = window.scrollY;
+      setScrolled(y > 24);
+
+      const aboutEl = document.getElementById('about');
+      const brandsEl = document.getElementById('brands');
+      const careersEl = document.getElementById('careers');
+
+      const probeY = y + 120;
+      if (careersEl && probeY >= careersEl.offsetTop) {
+        setActiveKey('CAREERS');
+        setIsLightSurface(true);
+      } else if (brandsEl && probeY >= brandsEl.offsetTop) {
+        setActiveKey('OUR BRANDS');
+        setIsLightSurface(false);
+      } else if (aboutEl && probeY >= aboutEl.offsetTop) {
+        setActiveKey('ABOUT');
+        setIsLightSurface(true);
+      } else {
+        setActiveKey('HOME');
+        setIsLightSurface(false);
+      }
     };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [currentPath, lightSurfaceOverride]);
 
   useEffect(() => {
-    if (!menuOpen) return;
-
-    const timer = openedViaKeyboard
-      ? requestAnimationFrame(() => {
-          firstLinkRef.current?.focus();
-        })
-      : 0;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeMenu(true);
-        return;
-      }
-
-      if (event.key === 'Tab' && menuPanelRef.current) {
-        const focusable = menuPanelRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled])'
-        );
-        if (focusable.length === 0) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          menuButtonRef.current?.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          menuButtonRef.current?.focus();
-        } else if (
-          !event.shiftKey &&
-          document.activeElement === menuButtonRef.current
-        ) {
-          event.preventDefault();
-          first.focus();
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      if (currentPath === '/careers') {
+        const positionsEl = document.getElementById('open-positions');
+        if (positionsEl && window.scrollY + 90 >= positionsEl.offsetTop) {
+          setIsLightSurface(true);
+        } else {
+          setIsLightSurface(false);
         }
       }
     };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [currentPath]);
 
-    const handlePointerDownOutside = (event: MouseEvent | TouchEvent) => {
-      const target = event.target as Node | null;
-      if (
-        target &&
-        !menuPanelRef.current?.contains(target) &&
-        !menuButtonRef.current?.contains(target)
-      ) {
-        setMenuOpen(false);
-      }
+  // Sliding active pill indicator
+  useEffect(() => {
+    const updateIndicator = () => {
+      const activeEl = linkRefs.current[activeKey];
+      const capsuleEl = capsuleRef.current;
+      if (!activeEl || !capsuleEl) return;
+
+      const capsuleRect = capsuleEl.getBoundingClientRect();
+      const linkRect = activeEl.getBoundingClientRect();
+      setIndicatorStyle({
+        left: linkRect.left - capsuleRect.left,
+        width: linkRect.width,
+        opacity: 1,
+      });
     };
 
-    const handleResize = () => {
-      if (window.innerWidth > 900) {
-        setMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('mousedown', handlePointerDownOutside);
-    document.addEventListener('touchstart', handlePointerDownOutside);
-    window.addEventListener('resize', handleResize);
-
+    const raf = requestAnimationFrame(updateIndicator);
+    window.addEventListener('resize', updateIndicator);
     return () => {
-      if (timer) cancelAnimationFrame(timer);
-      document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('mousedown', handlePointerDownOutside);
-      document.removeEventListener('touchstart', handlePointerDownOutside);
-      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', updateIndicator);
     };
-  }, [menuOpen]);
+  }, [activeKey, scrolled]);
+
+  const handleItemClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    item: NavItem
+  ) => {
+    event.preventDefault();
+    setMenuOpen(false);
+    if (item.route === 'careers') {
+      onNavigate('/careers');
+    } else {
+      onNavigate('/', item.sectionId);
+    }
+  };
+
+  const showWordmarkOnDesktop =
+    currentPath.startsWith('/careers') || scrolled;
 
   return (
     <header
-      className={`site-header${scrolled ? ' site-header--scrolled' : ''}${
-        menuOpen ? ' site-header--menu-open' : ''
+      className={`glass-nav${scrolled ? ' glass-nav--scrolled' : ''}${
+        isLightSurface ? ' glass-nav--light-surface' : ''
       }`}
       role="banner"
     >
-      <div className="site-header__inner">
+      {/* Desktop Floating Liquid Glass Capsule Bar */}
+      <div className="glass-nav__desktop-row">
         <a
-          href="#home"
-          className="site-header__brand"
-          aria-label="The Kong Group Malaysia — Return to home"
-          onClick={() => setMenuOpen(false)}
+          href="/"
+          className={`glass-nav__brand-slot${
+            showWordmarkOnDesktop ? ' glass-nav__brand-slot--visible' : ''
+          }`}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/', 'home');
+          }}
+          aria-label="The Kong Group — Return to home"
         >
-          <img
-            src="/assets/logo/the-kong-group-logo-white.png"
-            width={807}
-            height={487}
-            alt="The Kong Group"
-            className="site-header__logo"
-            decoding="sync"
-            draggable={false}
-          />
+          <span className="glass-nav__wordmark">
+            <span>THE KONG</span>
+            <span>GROUP</span>
+          </span>
         </a>
 
-        <nav className="site-header__nav-desktop" aria-label="Primary navigation">
-          <ul className="site-header__nav-list">
-            {regularLinks.map((item) => (
-              <li key={item.label} className="site-header__nav-item">
-                <a href={item.href} className="site-header__nav-link">
-                  {item.label}
+        <nav className="glass-nav__capsule-wrap" aria-label="Primary navigation">
+          <div ref={capsuleRef} className="glass-nav__capsule">
+            <span
+              className="glass-nav__indicator"
+              aria-hidden="true"
+              style={{
+                width: `${indicatorStyle.width}px`,
+                transform: `translate3d(${indicatorStyle.left}px, 0, 0)`,
+                opacity: indicatorStyle.opacity,
+              }}
+            />
+            <ul className="glass-nav__list">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeKey === item.label;
+                return (
+                  <li key={item.label}>
+                    <a
+                      ref={(el) => {
+                        linkRefs.current[item.label] = el;
+                      }}
+                      href={item.href}
+                      onClick={(e) => handleItemClick(e, item)}
+                      className={`glass-nav__link${
+                        isActive ? ' glass-nav__link--active' : ''
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </nav>
+
+        <div />
+      </div>
+
+      {/* Mobile Header + Glass Hamburger Drawer */}
+      <div className="glass-nav__mobile-bar">
+        <a
+          href="/"
+          className="glass-nav__mobile-wordmark"
+          onClick={(e) => {
+            e.preventDefault();
+            setMenuOpen(false);
+            onNavigate('/', 'home');
+          }}
+        >
+          <span>THE KONG</span>
+          <span>GROUP</span>
+        </a>
+
+        <button
+          type="button"
+          className={`glass-nav__menu-btn${
+            menuOpen ? ' glass-nav__menu-btn--open' : ''
+          }`}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-glass-drawer"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          <span>MENU</span>
+          <span className="glass-nav__menu-bars" aria-hidden="true">
+            <span />
+            <span />
+          </span>
+        </button>
+      </div>
+
+      {menuOpen && (
+        <div
+          id="mobile-glass-drawer"
+          className="glass-nav__mobile-drawer"
+          role="dialog"
+          aria-label="Mobile navigation"
+        >
+          <ul className="glass-nav__mobile-list">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeKey === item.label;
+              return (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className={`glass-nav__mobile-link${
+                      isActive ? ' glass-nav__mobile-link--active' : ''
+                    }`}
+                    onClick={(e) => handleItemClick(e, item)}
+                  >
+                    <span>{item.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="glass-nav__mobile-divider" aria-hidden="true" />
+          <p className="glass-nav__mobile-brands-label">OUR BRANDS</p>
+          <ul className="glass-nav__mobile-brands">
+            {BRANDS.map((brand) => (
+              <li key={brand.id}>
+                <a
+                  href={brand.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-nav__mobile-brand-link"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span>{brand.name}</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               </li>
             ))}
           </ul>
-        </nav>
-
-        <div className="site-header__actions">
-          {primaryCta && (
-            <a
-              href={primaryCta.href}
-              className="site-header__cta-desktop"
-            >
-              <span>{primaryCta.label}</span>
-              <span aria-hidden="true" className="site-header__cta-arrow">
-                ↓
-              </span>
-            </a>
-          )}
-
-          <div className="site-header__mobile-controls">
-            <button
-              ref={menuButtonRef}
-              type="button"
-              className={`site-header__burger-btn${
-                menuOpen ? ' site-header__burger-btn--open' : ''
-              }`}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation-menu"
-              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              onClick={toggleMenu}
-            >
-              <span className="site-header__burger-box" aria-hidden="true">
-                <span className="site-header__burger-line" />
-                <span className="site-header__burger-line" />
-                <span className="site-header__burger-line" />
-              </span>
-            </button>
-
-            <div
-              id="mobile-navigation-menu"
-              ref={menuPanelRef}
-              className={`site-header__mobile-menu${
-                menuOpen ? ' site-header__mobile-menu--open' : ''
-              }`}
-              hidden={!menuOpen}
-            >
-              <nav aria-label="Mobile navigation">
-                <ul className="site-header__mobile-list">
-                  {regularLinks.map((item, idx) => (
-                    <li key={item.label} className="site-header__mobile-item">
-                      <a
-                        ref={idx === 0 ? firstLinkRef : undefined}
-                        href={item.href}
-                        className="site-header__mobile-link"
-                        onClick={() => closeMenu(false)}
-                      >
-                        <span>{item.label}</span>
-                        <span aria-hidden="true">→</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="site-header__mobile-divider" aria-hidden="true" />
-
-                <p className="site-header__mobile-eyebrow">OUR BRANDS</p>
-                <ul className="site-header__mobile-brands">
-                  {BRANDS.map((brand) => (
-                    <li key={brand.id}>
-                      <a
-                        href={brand.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="site-header__mobile-brand-link"
-                        onClick={() => closeMenu(false)}
-                      >
-                        <span>{brand.name}</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-
-                {primaryCta && (
-                  <a
-                    href={primaryCta.href}
-                    className="site-header__mobile-cta"
-                    onClick={() => closeMenu(false)}
-                  >
-                    <span>{primaryCta.label} OUR WORLD</span>
-                    <span aria-hidden="true">↓</span>
-                  </a>
-                )}
-              </nav>
-            </div>
-          </div>
         </div>
-      </div>
+      )}
     </header>
   );
 };

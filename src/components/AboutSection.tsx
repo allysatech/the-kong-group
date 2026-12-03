@@ -1,130 +1,152 @@
-import React from 'react';
-import { ABOUT_CHARACTERS } from '../data/brands';
+import React, { useEffect, useRef } from 'react';
+import { ensureGsapRegistered, prefersReducedMotion } from '../utils/gsapSetup';
 
-export const AboutSection: React.FC = () => {
+interface AboutSectionProps {
+  onMeetFamily?: () => void;
+}
+
+export const AboutSection: React.FC<AboutSectionProps> = ({ onMeetFamily }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const introRef = useRef<HTMLParagraphElement>(null);
+  const statementRefs = useRef<HTMLSpanElement[]>([]);
+  const supportingRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !sectionRef.current) return;
+
+    const gsap = ensureGsapRegistered();
+    const ctx = gsap.context(() => {
+      gsap.from(headingRef.current, {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 78%',
+          once: true,
+        },
+      });
+
+      gsap.from(introRef.current, {
+        y: 22,
+        opacity: 0,
+        duration: 0.7,
+        delay: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 75%',
+          once: true,
+        },
+      });
+
+      gsap.from(statementRefs.current, {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.14,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: statementRefs.current[0] || sectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      gsap.from(supportingRef.current, {
+        y: 20,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: supportingRef.current || sectionRef.current,
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="about"
+      ref={sectionRef}
       className="about-section"
       aria-labelledby="about-heading"
     >
       <div className="about-section__inner">
         <p className="about-section__eyebrow">02 / ABOUT THE KONG GROUP</p>
 
-        {/* Hero Title Stage with 4 Characters & Oversized Split-Colour Title */}
-        <div className="about-section__hero-stage">
-          <img
-            src={ABOUT_CHARACTERS.dcp.src}
-            width={ABOUT_CHARACTERS.dcp.width}
-            height={ABOUT_CHARACTERS.dcp.height}
-            alt={ABOUT_CHARACTERS.dcp.alt}
-            decoding="async"
-            className="about-section__char about-section__char--dcp"
-          />
-          <img
-            src={ABOUT_CHARACTERS.kinguKongu.src}
-            width={ABOUT_CHARACTERS.kinguKongu.width}
-            height={ABOUT_CHARACTERS.kinguKongu.height}
-            alt={ABOUT_CHARACTERS.kinguKongu.alt}
-            decoding="async"
-            className="about-section__char about-section__char--kingu-kongu"
-          />
+        <h2 id="about-heading" ref={headingRef} className="about-section__heading">
+          ABOUT US
+        </h2>
 
-          <h2 id="about-heading" className="about-section__title">
-            <span
-              className="about-section__title-desktop"
-              data-text="ABOUT US"
-            >
-              ABOUT US
-            </span>
-            <span className="about-section__title-mobile" aria-hidden="true">
-              <span
-                className="about-section__title-mobile-line"
-                data-text="ABOUT"
-              >
-                ABOUT
-              </span>
-              <span
-                className="about-section__title-mobile-line about-section__title-mobile-line--us"
-                data-text="US"
-              >
-                US
-              </span>
-            </span>
-          </h2>
-
-          <img
-            src={ABOUT_CHARACTERS.luckyKong.src}
-            width={ABOUT_CHARACTERS.luckyKong.width}
-            height={ABOUT_CHARACTERS.luckyKong.height}
-            alt={ABOUT_CHARACTERS.luckyKong.alt}
-            decoding="async"
-            className="about-section__char about-section__char--lucky-kong"
-          />
-          <img
-            src={ABOUT_CHARACTERS.kinguRamen.src}
-            width={ABOUT_CHARACTERS.kinguRamen.width}
-            height={ABOUT_CHARACTERS.kinguRamen.height}
-            alt={ABOUT_CHARACTERS.kinguRamen.alt}
-            decoding="async"
-            className="about-section__char about-section__char--kingu-ramen"
-          />
-        </div>
-
-        <p className="about-section__intro">
+        <p ref={introRef} className="about-section__intro">
           The Kong Group is a Malaysian lifestyle, food and beverage group
           bringing together distinctive dining concepts and memorable
           experiences.
         </p>
 
-        <div className="about-section__statement">
-          <span className="about-section__statement-line about-section__statement-line--red">
+        <div className="about-section__mobile-rule" aria-hidden="true" />
+
+        <div className="about-section__statements">
+          <span
+            ref={(el) => {
+              if (el) statementRefs.current[0] = el;
+            }}
+            className="about-section__statement about-section__statement--red"
+          >
             GOOD FOOD.
           </span>
-          <span className="about-section__statement-line about-section__statement-line--navy">
+          <span
+            ref={(el) => {
+              if (el) statementRefs.current[1] = el;
+            }}
+            className="about-section__statement about-section__statement--blue"
+          >
             GOOD COMPANY.
           </span>
-          <span className="about-section__statement-line about-section__statement-line--red about-section__statement-line--desktop-family">
-            ONE KONG FAMILY.
-          </span>
           <span
-            className="about-section__statement-line about-section__statement-line--red about-section__statement-line--mobile-family"
-            aria-hidden="true"
+            ref={(el) => {
+              if (el) statementRefs.current[2] = el;
+            }}
+            className="about-section__statement about-section__statement--red"
           >
-            ONE KONG
-          </span>
-          <span
-            className="about-section__statement-line about-section__statement-line--red about-section__statement-line--mobile-family"
-            aria-hidden="true"
-          >
-            FAMILY.
+            ONE KONG FAMILY
+            <span className="about-section__final-dot">.</span>
           </span>
         </div>
 
-        <p className="about-section__supporting">
-          <span>FOUR DISTINCT CONCEPTS.</span>
-          <span>ONE SHARED LOVE OF BRINGING PEOPLE TOGETHER.</span>
-        </p>
-
-        <div className="about-section__divider" aria-hidden="true" />
-
-        <p className="about-section__closing">
-          <span className="about-section__closing-line">
+        <p ref={supportingRef} className="about-section__supporting">
+          <span className="about-section__supporting-line">
             Kingu Kongu, Lucky Kong, Kingu Ramen and Double Cheese Please.
           </span>
-          <span className="about-section__closing-line">
+          <span className="about-section__supporting-line">
             Different personalities. A shared place at the table.
           </span>
         </p>
 
-        <div className="about-section__cta-wrap">
-          <a href="#brands" className="about-section__cta-btn">
-            <span>MEET THE FAMILY</span>
-            <span className="about-section__cta-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-        </div>
+        <a
+          href="#brands"
+          className="about-section__mobile-cta"
+          onClick={(e) => {
+            if (onMeetFamily) {
+              e.preventDefault();
+              onMeetFamily();
+            }
+          }}
+        >
+          <span>Meet the Family</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   );

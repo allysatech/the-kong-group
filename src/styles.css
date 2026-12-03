@@ -370,6 +370,9 @@ textarea:focus-visible {
 }
 
 .glass-nav__mobile-drawer {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
   margin-top: 12px;
   padding: 18px;
   border-radius: 26px;

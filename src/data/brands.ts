@@ -78,16 +78,16 @@ export const BRANDS: BrandItem[] = [
 
 export const CAREERS_MEDIA = {
   homepageTeam: {
-    src: '/assets/careers/team-homepage.png',
-    width: 1290,
-    height: 864,
-    alt: 'Smiling Kong Group culinary and front-of-house hospitality team preparing for service',
+    src: '/assets/careers/team-kong-crew.jpg',
+    width: 1264,
+    height: 848,
+    alt: 'The Kong Group crew member in Kingu Kongu staff uniform inside the dining room',
   },
   heroTeam: {
-    src: '/assets/careers/team-hero.png',
-    width: 1340,
-    height: 630,
-    alt: 'The Kong Group hospitality crew sharing a moment together in the dining room',
+    src: '/assets/careers/team-kong-crew.jpg',
+    width: 1264,
+    height: 848,
+    alt: 'The Kong Group crew member in Kingu Kongu staff uniform inside the dining room',
   },
 };
 

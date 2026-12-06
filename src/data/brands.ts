@@ -3,6 +3,7 @@ export interface BrandItem {
   name: string;
   titleLines: string[];
   category: string;
+  description: string;
   url: string;
   image: string;
   imageWidth: number;
@@ -29,7 +30,8 @@ export const BRANDS: BrandItem[] = [
     id: 'kingu-kongu',
     name: 'Kingu Kongu',
     titleLines: ['KINGU', 'KONGU'],
-    category: 'Japanese Dining',
+    category: 'Japanese Izakaya',
+    description: 'Modern Japanese grill & social dining experience.',
     url: 'https://kingu-kongu.vercel.app/',
     image: '/assets/brands/kingu-kongu-outlet.png',
     imageWidth: 628,
@@ -41,6 +43,7 @@ export const BRANDS: BrandItem[] = [
     name: 'Kingu Ramen',
     titleLines: ['KINGU', 'RAMEN'],
     category: 'Artisanal Ramen',
+    description: 'Crafted broths and authentic Japanese noodle bowls.',
     url: 'https://kingu-ramen-mu.vercel.app',
     image: '/assets/brands/kingu-ramen-outlet.png',
     imageWidth: 628,
@@ -51,7 +54,8 @@ export const BRANDS: BrandItem[] = [
     id: 'lucky-kong',
     name: 'Lucky Kong',
     titleLines: ['LUCKY', 'KONG'],
-    category: 'Social Izakaya',
+    category: 'Modern Asian',
+    description: 'Bold Asian comfort plates served with contemporary flair.',
     url: 'https://lucky-kong.vercel.app/',
     image: '/assets/brands/lucky-kong-outlet.png',
     imageWidth: 628,
@@ -62,7 +66,8 @@ export const BRANDS: BrandItem[] = [
     id: 'double-cheese-please',
     name: 'Double Cheese Please',
     titleLines: ['DOUBLE', 'CHEESE', 'PLEASE'],
-    category: 'Modern Comfort',
+    category: 'Comfort Dining',
+    description: 'Indulgent modern comfort classics built for everyday crowds.',
     url: 'https://double-cheese-please.vercel.app/',
     image: '/assets/brands/double-cheese-please-outlet.png',
     imageWidth: 628,

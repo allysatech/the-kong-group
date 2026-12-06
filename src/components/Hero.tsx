@@ -153,6 +153,10 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
         </div>
 
         <div className="hero-section__copy-zone">
+          <p className="hero-section__eyebrow">
+            Malaysian Food &amp; Beverage Group
+          </p>
+
           <h1 className="hero-section__heading" aria-label="THE KONG GROUP">
             {['THE KONG', 'GROUP'].map((line, i) => (
               <span
@@ -184,6 +188,14 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
               </span>
             ))}
           </p>
+
+          <div className="hero-section__fact-bar">
+            <span>04 CONCEPTS</span>
+            <span className="hero-section__fact-sep" aria-hidden="true" />
+            <span>MALAYSIA</span>
+            <span className="hero-section__fact-sep" aria-hidden="true" />
+            <span>HOSPITALITY GROUP</span>
+          </div>
 
           <div
             ref={(el) => {

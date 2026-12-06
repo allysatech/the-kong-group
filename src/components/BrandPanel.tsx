@@ -44,16 +44,6 @@ export const BrandPanel: React.FC<BrandPanelProps> = ({ brand, cardRef }) => {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <div className="brand-glass-card__top">
-        <h3 className="brand-glass-card__title">
-          {brand.titleLines.map((line) => (
-            <span key={line} className="brand-glass-card__title-line">
-              {line}
-            </span>
-          ))}
-        </h3>
-      </div>
-
       <div className="brand-glass-card__media">
         <img
           src={brand.image}
@@ -68,11 +58,14 @@ export const BrandPanel: React.FC<BrandPanelProps> = ({ brand, cardRef }) => {
         <div className="brand-glass-card__media-shade" aria-hidden="true" />
       </div>
 
-      <div className="brand-glass-card__bottom">
+      <div className="brand-glass-card__body">
+        <span className="brand-glass-card__tag">{brand.category}</span>
+        <h3 className="brand-glass-card__title">{brand.name}</h3>
+        <p className="brand-glass-card__desc">{brand.description}</p>
         <span className="brand-glass-card__visit-pill">
           <span>Visit Website</span>
           <span className="brand-glass-card__visit-arrow" aria-hidden="true">
-            ↗
+            →
           </span>
         </span>
       </div>

@@ -67,7 +67,8 @@ export const CareersSection: React.FC<CareersSectionProps> = ({
             There’s a place for you at our table.
           </p>
           <p className="careers-home-section__intro">
-            Explore career opportunities across the Kong Family.
+            Build your hospitality career across our kitchen, floor, and group
+            operations teams in a disciplined, people-first environment.
           </p>
 
           <a
@@ -83,7 +84,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({
               className="careers-home-section__cta-arrow"
               aria-hidden="true"
             >
-              ↗
+              →
             </span>
           </a>
         </div>

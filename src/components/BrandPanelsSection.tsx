@@ -57,17 +57,19 @@ export const BrandPanelsSection: React.FC = () => {
       aria-labelledby="brands-heading"
     >
       <div className="brands-section__inner">
-        <h2
-          id="brands-heading"
-          ref={headingRef}
-          className="brands-section__heading"
-        >
-          KONG FAMILY
-        </h2>
+        <div className="brands-section__head">
+          <h2
+            id="brands-heading"
+            ref={headingRef}
+            className="brands-section__heading"
+          >
+            KONG FAMILY
+          </h2>
 
-        <p className="brands-section__mobile-subtitle">
-          Four concepts. One shared table.
-        </p>
+          <p className="brands-section__note">
+            Four Original Concepts &bull; Malaysia
+          </p>
+        </div>
 
         <div className="brands-section__grid" role="list">
           {BRANDS.map((brand, idx) => (
@@ -81,8 +83,6 @@ export const BrandPanelsSection: React.FC = () => {
             </div>
           ))}
         </div>
-
-        <p className="brands-section__mobile-footer-note">EXPLORE OUR BRANDS</p>
       </div>
     </section>
   );

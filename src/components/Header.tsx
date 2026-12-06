@@ -126,9 +126,6 @@ export const Header: React.FC<HeaderProps> = ({
     ? '/assets/logo/the-kong-group-logo.png'
     : '/assets/logo/the-kong-group-logo-white.png';
 
-  const showWordmarkOnDesktop =
-    currentPath.startsWith('/careers') || scrolled;
-
   return (
     <header
       className={`glass-nav${scrolled ? ' glass-nav--scrolled' : ''}${
@@ -140,9 +137,7 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="glass-nav__desktop-row">
         <a
           href="/"
-          className={`glass-nav__brand-slot${
-            showWordmarkOnDesktop ? ' glass-nav__brand-slot--visible' : ''
-          }`}
+          className="glass-nav__brand-slot glass-nav__brand-slot--visible"
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/', 'home');
@@ -195,7 +190,23 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </nav>
 
-        <div />
+        <div className="glass-nav__right-slot">
+          <a
+            href="#inquiries"
+            className="glass-nav__inquiries-btn"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('inquiries')?.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                  ? 'auto'
+                  : 'smooth',
+                block: 'start',
+              });
+            }}
+          >
+            INQUIRIES
+          </a>
+        </div>
       </div>
 
       {/* Mobile Header + Glass Hamburger Drawer */}

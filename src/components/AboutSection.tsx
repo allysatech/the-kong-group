@@ -1,33 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 import { ensureGsapRegistered, prefersReducedMotion } from '../utils/gsapSetup';
 
-interface AboutSectionProps {
-  onMeetFamily?: () => void;
-}
-
-const ABOUT_PILLARS = [
-  {
-    title: 'Culinary Craft',
-    text: 'Disciplined kitchen execution and consistent quality across every dining concept.',
-  },
-  {
-    title: 'Distinct Identity',
-    text: 'Four original F&B brands tailored for diverse dining occasions and urban audiences.',
-  },
-  {
-    title: 'Hospitality Standard',
-    text: 'Service culture rooted in reliability, warmth, and long-term operational stewardship.',
-  },
-];
-
-export const AboutSection: React.FC<AboutSectionProps> = ({ onMeetFamily }) => {
+export const AboutSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const introRef = useRef<HTMLParagraphElement>(null);
   const statementsCardRef = useRef<HTMLDivElement>(null);
   const statementRefs = useRef<HTMLSpanElement[]>([]);
   const supportingRef = useRef<HTMLParagraphElement>(null);
-  const pillarRefs = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
     if (prefersReducedMotion() || !sectionRef.current) return;
@@ -104,22 +84,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onMeetFamily }) => {
           once: true,
         },
       });
-
-      if (pillarRefs.current.length > 0) {
-        gsap.from(pillarRefs.current, {
-          y: 18,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: pillarRefs.current[0] || sectionRef.current,
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -183,35 +147,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onMeetFamily }) => {
             </span>
           </div>
         </div>
-
-        <div className="about-section__pillars">
-          {ABOUT_PILLARS.map((pillar, idx) => (
-            <div
-              key={pillar.title}
-              ref={(el) => {
-                if (el) pillarRefs.current[idx] = el;
-              }}
-              className="about-section__pillar"
-            >
-              <h3 className="about-section__pillar-title">{pillar.title}</h3>
-              <p className="about-section__pillar-text">{pillar.text}</p>
-            </div>
-          ))}
-        </div>
-
-        <a
-          href="#brands"
-          className="about-section__mobile-cta"
-          onClick={(e) => {
-            if (onMeetFamily) {
-              e.preventDefault();
-              onMeetFamily();
-            }
-          }}
-        >
-          <span>Meet the Family</span>
-          <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </section>
   );

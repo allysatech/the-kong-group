@@ -14,10 +14,8 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
   const logoWrapRef = useRef<HTMLDivElement>(null);
-  const eyebrowRef = useRef<HTMLParagraphElement>(null);
   const headingLinesRef = useRef<HTMLSpanElement[]>([]);
   const taglineLinesRef = useRef<HTMLSpanElement[]>([]);
-  const factBarRef = useRef<HTMLDivElement>(null);
   const mobileExtrasRef = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
@@ -46,18 +44,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
         clearProps: 'transform,opacity',
       });
 
-      // Corporate eyebrow fade-in
-      if (eyebrowRef.current) {
-        gsap.from(eyebrowRef.current, {
-          y: 12,
-          opacity: 0,
-          duration: 0.65,
-          delay: 0.12,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-      }
-
       // Progressive reveal for "THE KONG" and "GROUP"
       gsap.from(headingLinesRef.current, {
         y: compact ? 18 : 30,
@@ -80,25 +66,13 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
         clearProps: 'transform,opacity',
       });
 
-      // Corporate fact bar smooth fade-up
-      if (factBarRef.current) {
-        gsap.from(factBarRef.current, {
-          y: 14,
-          opacity: 0,
-          duration: 0.65,
-          delay: 0.62,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-        });
-      }
-
       if (mobileExtrasRef.current.length > 0) {
         gsap.from(mobileExtrasRef.current, {
           y: 14,
           opacity: 0,
           duration: 0.65,
           stagger: 0.12,
-          delay: 0.68,
+          delay: 0.56,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
         });
@@ -182,10 +156,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
         </div>
 
         <div className="hero-section__copy-zone">
-          <p ref={eyebrowRef} className="hero-section__eyebrow">
-            Malaysian Food &amp; Beverage Group
-          </p>
-
           <h1 className="hero-section__heading" aria-label="THE KONG GROUP">
             {['THE KONG', 'GROUP'].map((line, i) => (
               <span
@@ -217,14 +187,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
               </span>
             ))}
           </p>
-
-          <div ref={factBarRef} className="hero-section__fact-bar">
-            <span>04 CONCEPTS</span>
-            <span className="hero-section__fact-sep" aria-hidden="true" />
-            <span>MALAYSIA</span>
-            <span className="hero-section__fact-sep" aria-hidden="true" />
-            <span>HOSPITALITY GROUP</span>
-          </div>
 
           <div
             ref={(el) => {

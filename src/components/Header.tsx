@@ -190,23 +190,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </nav>
 
-        <div className="glass-nav__right-slot">
-          <a
-            href="#inquiries"
-            className="glass-nav__inquiries-btn"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById('inquiries')?.scrollIntoView({
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                  ? 'auto'
-                  : 'smooth',
-                block: 'start',
-              });
-            }}
-          >
-            INQUIRIES
-          </a>
-        </div>
+        <div />
       </div>
 
       {/* Mobile Header + Glass Hamburger Drawer */}

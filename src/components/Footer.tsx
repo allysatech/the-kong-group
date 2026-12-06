@@ -7,24 +7,6 @@ interface FooterProps {
   onNavigate: (path: string, sectionId?: string) => void;
 }
 
-const INQUIRY_DESKS = [
-  {
-    label: '01 / Real Estate',
-    title: 'Leasing',
-    email: 'leasing@thekonggroup.my',
-  },
-  {
-    label: '02 / Commercial',
-    title: 'Partnerships',
-    email: 'partners@thekonggroup.my',
-  },
-  {
-    label: '03 / Press',
-    title: 'Media',
-    email: 'corporate@thekonggroup.my',
-  },
-];
-
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const currentYear = new Date().getFullYear();
   const footerRef = useRef<HTMLElement>(null);
@@ -33,25 +15,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     if (prefersReducedMotion() || !footerRef.current) return;
     const gsap = ensureGsapRegistered();
     const ctx = gsap.context(() => {
-      gsap.from('.site-footer__inquiry-tile', {
-        y: 18,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.1,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: 'top 90%',
-          once: true,
-        },
-      });
-
       gsap.from('.site-footer__grid', {
         y: 16,
         opacity: 0,
         duration: 0.7,
-        delay: 0.12,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -66,28 +33,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   }, []);
 
   return (
-    <footer
-      id="inquiries"
-      ref={footerRef}
-      className="site-footer"
-      role="contentinfo"
-    >
+    <footer ref={footerRef} className="site-footer" role="contentinfo">
       <div className="site-footer__inner">
-        <div className="site-footer__inquiries">
-          {INQUIRY_DESKS.map((desk) => (
-            <div key={desk.title} className="site-footer__inquiry-tile">
-              <p className="site-footer__inquiry-label">{desk.label}</p>
-              <h3 className="site-footer__inquiry-title">{desk.title}</h3>
-              <a
-                href={`mailto:${desk.email}`}
-                className="site-footer__inquiry-email"
-              >
-                {desk.email}
-              </a>
-            </div>
-          ))}
-        </div>
-
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <FadeInImage

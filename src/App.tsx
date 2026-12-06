@@ -104,7 +104,7 @@ export const App: React.FC = () => {
       ) : (
         <main id="main-content" className="page-shell">
           <Hero onExploreBrands={() => navigate('/', 'brands')} />
-          <AboutSection onMeetFamily={() => navigate('/', 'brands')} />
+          <AboutSection />
           <BrandPanelsSection />
           <CareersSection onExploreCareers={() => navigate('/careers')} />
         </main>

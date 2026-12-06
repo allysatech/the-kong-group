@@ -6,7 +6,6 @@ import { ensureGsapRegistered, prefersReducedMotion } from '../utils/gsapSetup';
 export const BrandPanelsSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const noteRef = useRef<HTMLParagraphElement>(null);
   const cardRefs = useRef<Array<HTMLAnchorElement | null>>([]);
 
   useEffect(() => {
@@ -14,15 +13,11 @@ export const BrandPanelsSection: React.FC = () => {
 
     const gsap = ensureGsapRegistered();
     const ctx = gsap.context(() => {
-      const headerTargets = [headingRef.current, noteRef.current].filter(
-        Boolean
-      );
-      if (headerTargets.length > 0) {
-        gsap.from(headerTargets, {
+      if (headingRef.current) {
+        gsap.from(headingRef.current, {
           y: 22,
           opacity: 0,
           duration: 0.72,
-          stagger: 0.1,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -87,10 +82,6 @@ export const BrandPanelsSection: React.FC = () => {
           >
             KONG FAMILY
           </h2>
-
-          <p ref={noteRef} className="brands-section__note">
-            Four Original Concepts &bull; Malaysia
-          </p>
         </div>
 
         <div className="brands-section__grid" role="list">

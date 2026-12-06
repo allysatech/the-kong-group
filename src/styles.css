@@ -198,50 +198,6 @@ textarea:focus-visible {
   transform: translateY(0);
 }
 
-.glass-nav__right-slot {
-  grid-column: 3;
-  justify-self: end;
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-}
-
-.glass-nav__inquiries-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-heading);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-white);
-  padding: 10px 18px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(0, 0, 0, 0.42);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: background-color 200ms ease, border-color 200ms ease,
-    color 200ms ease, transform 180ms ease;
-}
-
-.glass-nav__inquiries-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.glass-nav--light-surface .glass-nav__inquiries-btn {
-  color: var(--color-black);
-  border-color: rgba(0, 0, 0, 0.28);
-  background: rgba(255, 255, 255, 0.78);
-}
-
-.glass-nav--light-surface .glass-nav__inquiries-btn:hover {
-  background: var(--color-black);
-  color: var(--color-white);
-  border-color: var(--color-black);
-}
-
 .glass-nav__logo {
   height: 40px;
   width: auto;
@@ -595,15 +551,6 @@ textarea:focus-visible {
   text-align: left;
 }
 
-.hero-section__eyebrow {
-  font-family: var(--font-heading);
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
-  margin-bottom: 18px;
-}
-
 .hero-section__heading {
   font-family: var(--font-heading);
   font-size: clamp(50px, 6.2vw, 88px);
@@ -629,30 +576,6 @@ textarea:focus-visible {
 
 .hero-section__tagline-line {
   display: block;
-}
-
-.hero-section__fact-bar {
-  margin-top: 32px;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px;
-  padding: 14px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  font-family: var(--font-heading);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.hero-section__fact-sep {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.4);
 }
 
 .hero-section__mobile-cta {
@@ -686,9 +609,7 @@ textarea:focus-visible {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: clamp(32px, 5vw, 64px);
-  align-items: start;
-  padding-bottom: 56px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  align-items: center;
 }
 
 .about-section__copy-col {
@@ -756,40 +677,6 @@ textarea:focus-visible {
   color: rgba(0, 0, 0, 0.72);
 }
 
-.about-section__pillars {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  padding-top: 40px;
-}
-
-.about-section__pillar {
-  border-left: 2px solid rgba(0, 0, 0, 0.16);
-  padding-left: 20px;
-  text-align: left;
-}
-
-.about-section__pillar-title {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-  color: var(--color-black);
-}
-
-.about-section__pillar-text {
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.55;
-  color: rgba(0, 0, 0, 0.72);
-}
-
-.about-section__mobile-cta {
-  display: none;
-}
-
 /* ==========================================================================
    5. SECTION 03 — KONG FAMILY (#000000)
    ========================================================================== */
@@ -825,14 +712,6 @@ textarea:focus-visible {
   text-transform: uppercase;
   color: var(--color-white);
   text-align: left;
-}
-
-.brands-section__note {
-  font-family: var(--font-body);
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
 }
 
 .brands-section__grid {
@@ -2056,66 +1935,19 @@ select.apply-form__input {
 }
 
 /* ==========================================================================
-   10. FOOTER & CORPORATE INQUIRIES (#000000)
+   10. FOOTER (#000000)
    ========================================================================== */
 
 .site-footer {
   width: 100%;
   background-color: var(--bg-black);
   color: var(--color-white);
-  padding: 72px 48px 48px;
+  padding: 64px 48px 44px;
 }
 
 .site-footer__inner {
   max-width: 1320px;
   margin: 0 auto;
-}
-
-.site-footer__inquiries {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  padding-bottom: 56px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  margin-bottom: 52px;
-}
-
-.site-footer__inquiry-tile {
-  padding: 22px 24px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.site-footer__inquiry-label {
-  font-family: var(--font-heading);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.56);
-  margin-bottom: 6px;
-}
-
-.site-footer__inquiry-title {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-white);
-  margin-bottom: 6px;
-}
-
-.site-footer__inquiry-email {
-  font-family: var(--font-body);
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.78);
-  transition: color 180ms ease;
-}
-
-.site-footer__inquiry-email:hover {
-  color: var(--color-white);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .site-footer__grid {
@@ -2313,16 +2145,6 @@ select.apply-form__input {
     max-width: 340px;
   }
 
-  .hero-section__fact-bar {
-    margin-top: 22px;
-    justify-content: center;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    gap: 8px;
-    padding: 10px 14px;
-    white-space: nowrap;
-  }
-
   .hero-section__mobile-cta {
     margin-top: 24px;
     display: inline-flex;
@@ -2372,29 +2194,6 @@ select.apply-form__input {
 
   .about-section__statement {
     font-size: clamp(26px, 7.6vw, 38px);
-  }
-
-  .about-section__pillars {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .about-section__mobile-cta {
-    margin-top: 32px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    min-width: 220px;
-    min-height: 48px;
-    padding: 0 22px;
-    border-radius: 6px;
-    background-color: var(--color-black);
-    color: var(--color-white);
-    font-family: var(--font-heading);
-    font-size: 12.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
   }
 
   /* Mobile Kong Family 2x2 Grid */
@@ -2587,14 +2386,7 @@ select.apply-form__input {
 
   /* Mobile Footer */
   .site-footer {
-    padding: 56px 20px 36px;
-  }
-
-  .site-footer__inquiries {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding-bottom: 40px;
-    margin-bottom: 40px;
+    padding: 52px 20px 36px;
   }
 
   .site-footer__grid {
@@ -2610,12 +2402,6 @@ select.apply-form__input {
 }
 
 @media (max-width: 360px) {
-  .hero-section__fact-bar {
-    font-size: 9px;
-    gap: 6px;
-    padding: 9px 10px;
-  }
-
   .brands-section__grid {
     gap: 8px;
   }

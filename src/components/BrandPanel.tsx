@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { BrandItem } from '../data/brands';
 import { isLowPowerMobile, prefersReducedMotion } from '../utils/gsapSetup';
+import { FadeInImage } from './FadeInImage';
 
 interface BrandPanelProps {
   brand: BrandItem;
@@ -45,7 +46,7 @@ export const BrandPanel: React.FC<BrandPanelProps> = ({ brand, cardRef }) => {
       onMouseLeave={handleMouseLeave}
     >
       <div className="brand-glass-card__media">
-        <img
+        <FadeInImage
           src={brand.image}
           width={brand.imageWidth}
           height={brand.imageHeight}

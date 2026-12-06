@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BRANDS, SOCIAL_LINKS } from '../data/brands';
+import { ensureGsapRegistered, prefersReducedMotion } from '../utils/gsapSetup';
+import { FadeInImage } from './FadeInImage';
 
 interface FooterProps {
   onNavigate: (path: string, sectionId?: string) => void;
@@ -25,9 +27,51 @@ const INQUIRY_DESKS = [
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const currentYear = new Date().getFullYear();
+  const footerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !footerRef.current) return;
+    const gsap = ensureGsapRegistered();
+    const ctx = gsap.context(() => {
+      gsap.from('.site-footer__inquiry-tile', {
+        y: 18,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: 'top 90%',
+          once: true,
+        },
+      });
+
+      gsap.from('.site-footer__grid', {
+        y: 16,
+        opacity: 0,
+        duration: 0.7,
+        delay: 0.12,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: 'top 92%',
+          once: true,
+        },
+      });
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <footer id="inquiries" className="site-footer" role="contentinfo">
+    <footer
+      id="inquiries"
+      ref={footerRef}
+      className="site-footer"
+      role="contentinfo"
+    >
       <div className="site-footer__inner">
         <div className="site-footer__inquiries">
           {INQUIRY_DESKS.map((desk) => (
@@ -46,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         <div className="site-footer__grid">
           <div className="site-footer__brand">
-            <img
+            <FadeInImage
               src="/assets/logo/the-kong-group-logo-white.png"
               width={807}
               height={487}
@@ -62,10 +106,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <p className="site-footer__tagline">See you at the table.</p>
           </div>
 
-          <nav
-            className="site-footer__col"
-            aria-label="Footer navigation"
-          >
+          <nav className="site-footer__col" aria-label="Footer navigation">
             <p className="site-footer__col-title">Navigation</p>
             <ul className="site-footer__col-list">
               <li>

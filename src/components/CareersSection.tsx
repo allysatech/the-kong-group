@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { CAREERS_MEDIA } from '../data/brands';
 import { ensureGsapRegistered, prefersReducedMotion } from '../utils/gsapSetup';
+import { FadeInImage } from './FadeInImage';
 
 interface CareersSectionProps {
   onExploreCareers: () => void;
@@ -10,7 +11,6 @@ export const CareersSection: React.FC<CareersSectionProps> = ({
   onExploreCareers,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const copyColRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -18,31 +18,37 @@ export const CareersSection: React.FC<CareersSectionProps> = ({
 
     const gsap = ensureGsapRegistered();
     const ctx = gsap.context(() => {
-      gsap.from(copyColRef.current, {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
+      gsap.from(
+        '.careers-home-section__heading, .careers-home-section__tagline, .careers-home-section__intro, .careers-home-section__cta',
+        {
+          y: 20,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
 
-      gsap.from(photoRef.current, {
-        scale: 1.07,
-        opacity: 0,
-        duration: 0.9,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          once: true,
-        },
-      });
+      if (photoRef.current) {
+        gsap.from(photoRef.current, {
+          scale: 1.08,
+          opacity: 0,
+          duration: 1.05,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 82%',
+            once: true,
+          },
+        });
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -56,7 +62,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({
       aria-labelledby="careers-home-heading"
     >
       <div className="careers-home-section__inner">
-        <div ref={copyColRef} className="careers-home-section__copy-col">
+        <div className="careers-home-section__copy-col">
           <h2
             id="careers-home-heading"
             className="careers-home-section__heading"
@@ -90,8 +96,8 @@ export const CareersSection: React.FC<CareersSectionProps> = ({
         </div>
 
         <div className="careers-home-section__media-col">
-          <img
-            ref={photoRef}
+          <FadeInImage
+            imgRef={photoRef}
             src={CAREERS_MEDIA.homepageTeam.src}
             width={CAREERS_MEDIA.homepageTeam.width}
             height={CAREERS_MEDIA.homepageTeam.height}

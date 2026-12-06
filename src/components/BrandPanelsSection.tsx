@@ -6,6 +6,7 @@ import { ensureGsapRegistered, prefersReducedMotion } from '../utils/gsapSetup';
 export const BrandPanelsSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const noteRef = useRef<HTMLParagraphElement>(null);
   const cardRefs = useRef<Array<HTMLAnchorElement | null>>([]);
 
   useEffect(() => {
@@ -13,18 +14,24 @@ export const BrandPanelsSection: React.FC = () => {
 
     const gsap = ensureGsapRegistered();
     const ctx = gsap.context(() => {
-      gsap.from(headingRef.current, {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
+      const headerTargets = [headingRef.current, noteRef.current].filter(
+        Boolean
+      );
+      if (headerTargets.length > 0) {
+        gsap.from(headerTargets, {
+          y: 22,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      }
 
       const validCards = cardRefs.current.filter(
         (c): c is HTMLAnchorElement => c !== null
@@ -33,17 +40,32 @@ export const BrandPanelsSection: React.FC = () => {
         gsap.from(validCards, {
           y: 34,
           opacity: 0,
-          duration: 0.75,
-          stagger: 0.11,
+          duration: 0.78,
+          stagger: 0.12,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 72%',
+            start: 'top 84%',
             once: true,
           },
         });
       }
+
+      gsap.from('.brand-glass-card__img', {
+        opacity: 0,
+        scale: 1.07,
+        duration: 0.95,
+        stagger: 0.12,
+        delay: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 84%',
+          once: true,
+        },
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -66,7 +88,7 @@ export const BrandPanelsSection: React.FC = () => {
             KONG FAMILY
           </h2>
 
-          <p className="brands-section__note">
+          <p ref={noteRef} className="brands-section__note">
             Four Original Concepts &bull; Malaysia
           </p>
         </div>

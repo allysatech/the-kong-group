@@ -7,6 +7,7 @@ import {
 } from '../services/careersApi';
 import type { Vacancy } from '../types/careers';
 import { ensureGsapRegistered, prefersReducedMotion } from '../utils/gsapSetup';
+import { FadeInImage } from './FadeInImage';
 
 interface CareersPageProps {
   onNavigate: (path: string, sectionId?: string) => void;
@@ -51,6 +52,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
   const [typeFilter, setTypeFilter] = useState(initialFilters.type);
 
   const heroRef = useRef<HTMLElement>(null);
+  const positionsRef = useRef<HTMLElement>(null);
   const rowsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -93,20 +95,45 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
     }
   }, [query, brandFilter, locationFilter, typeFilter]);
 
-  // GSAP hero entrance
+  // GSAP hero & positions entrance
   useEffect(() => {
-    if (prefersReducedMotion() || !heroRef.current) return;
+    if (prefersReducedMotion()) return;
     const gsap = ensureGsapRegistered();
     const ctx = gsap.context(() => {
-      gsap.from('.careers-page-hero__title, .careers-page-hero__tagline', {
-        y: 24,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-    }, heroRef);
+      if (heroRef.current) {
+        gsap.from('.careers-page-hero__bg-img', {
+          opacity: 0,
+          scale: 1.06,
+          duration: 1.0,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+        gsap.from('.careers-page-hero__title, .careers-page-hero__tagline', {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+
+      if (positionsRef.current) {
+        gsap.from('.careers-positions__heading, .careers-filters', {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: positionsRef.current,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      }
+    });
     return () => ctx.revert();
   }, []);
 
@@ -184,7 +211,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
         aria-label="Careers at The Kong Group"
       >
         <div className="careers-page-hero__bg-wrap" aria-hidden="true">
-          <img
+          <FadeInImage
             src={CAREERS_MEDIA.heroTeam.src}
             width={CAREERS_MEDIA.heroTeam.width}
             height={CAREERS_MEDIA.heroTeam.height}
@@ -207,6 +234,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
       {/* Soft White Open Positions Section (#F0F2F0) */}
       <section
         id="open-positions"
+        ref={positionsRef}
         className="careers-positions"
         aria-labelledby="open-positions-heading"
       >

@@ -4,6 +4,7 @@ import {
   isLowPowerMobile,
   prefersReducedMotion,
 } from '../utils/gsapSetup';
+import { FadeInImage } from './FadeInImage';
 
 interface HeroProps {
   onExploreBrands?: () => void;
@@ -13,8 +14,10 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
   const logoWrapRef = useRef<HTMLDivElement>(null);
+  const eyebrowRef = useRef<HTMLParagraphElement>(null);
   const headingLinesRef = useRef<HTMLSpanElement[]>([]);
   const taglineLinesRef = useRef<HTMLSpanElement[]>([]);
+  const factBarRef = useRef<HTMLDivElement>(null);
   const mobileExtrasRef = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
@@ -24,37 +27,51 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
     const compact = isLowPowerMobile();
 
     const ctx = gsap.context(() => {
-      // Smooth fade-in for original logo + spotlight
+      // Spotlight bloom & fade-in
       gsap.from(spotlightRef.current, {
-        scale: 0.85,
+        scale: 0.84,
         opacity: 0,
-        duration: 1.05,
+        duration: 1.1,
         ease: 'power3.out',
         clearProps: 'opacity',
       });
 
+      // Official logo fade & subtle lift
       gsap.from(logoWrapRef.current, {
         y: 14,
         opacity: 0,
-        duration: 0.85,
+        duration: 0.9,
+        delay: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
 
+      // Corporate eyebrow fade-in
+      if (eyebrowRef.current) {
+        gsap.from(eyebrowRef.current, {
+          y: 12,
+          opacity: 0,
+          duration: 0.65,
+          delay: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+
       // Progressive reveal for "THE KONG" and "GROUP"
       gsap.from(headingLinesRef.current, {
-        y: compact ? 18 : 34,
+        y: compact ? 18 : 30,
         opacity: 0,
         duration: 0.85,
         stagger: 0.14,
-        delay: 0.15,
+        delay: 0.18,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
 
       // Staggered fade-in for supporting tagline
       gsap.from(taglineLinesRef.current, {
-        y: 16,
+        y: 14,
         opacity: 0,
         duration: 0.7,
         stagger: 0.1,
@@ -63,13 +80,25 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
         clearProps: 'transform,opacity',
       });
 
+      // Corporate fact bar smooth fade-up
+      if (factBarRef.current) {
+        gsap.from(factBarRef.current, {
+          y: 14,
+          opacity: 0,
+          duration: 0.65,
+          delay: 0.62,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+
       if (mobileExtrasRef.current.length > 0) {
         gsap.from(mobileExtrasRef.current, {
           y: 14,
           opacity: 0,
           duration: 0.65,
           stagger: 0.12,
-          delay: 0.56,
+          delay: 0.68,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
         });
@@ -82,7 +111,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
-        delay: 1.05,
+        delay: 1.1,
       });
 
       // Subtle mouse-responsive spotlight shift on desktop
@@ -139,7 +168,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
             aria-hidden="true"
           />
           <div ref={logoWrapRef} className="hero-section__logo-wrap">
-            <img
+            <FadeInImage
               src="/assets/logo/the-kong-group-logo.png"
               width={807}
               height={487}
@@ -153,7 +182,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
         </div>
 
         <div className="hero-section__copy-zone">
-          <p className="hero-section__eyebrow">
+          <p ref={eyebrowRef} className="hero-section__eyebrow">
             Malaysian Food &amp; Beverage Group
           </p>
 
@@ -189,7 +218,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreBrands }) => {
             ))}
           </p>
 
-          <div className="hero-section__fact-bar">
+          <div ref={factBarRef} className="hero-section__fact-bar">
             <span>04 CONCEPTS</span>
             <span className="hero-section__fact-sep" aria-hidden="true" />
             <span>MALAYSIA</span>

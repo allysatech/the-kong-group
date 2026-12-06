@@ -24,6 +24,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onMeetFamily }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const introRef = useRef<HTMLParagraphElement>(null);
+  const statementsCardRef = useRef<HTMLDivElement>(null);
   const statementRefs = useRef<HTMLSpanElement[]>([]);
   const supportingRef = useRef<HTMLParagraphElement>(null);
   const pillarRefs = useRef<HTMLDivElement[]>([]);
@@ -34,55 +35,72 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onMeetFamily }) => {
     const gsap = ensureGsapRegistered();
     const ctx = gsap.context(() => {
       gsap.from(headingRef.current, {
-        y: 28,
+        y: 26,
         opacity: 0,
         duration: 0.75,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 78%',
+          start: 'top 86%',
           once: true,
         },
       });
 
       gsap.from(introRef.current, {
-        y: 22,
+        y: 20,
         opacity: 0,
         duration: 0.7,
-        delay: 0.1,
+        delay: 0.08,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 75%',
-          once: true,
-        },
-      });
-
-      gsap.from(statementRefs.current, {
-        y: 28,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.14,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: statementRefs.current[0] || sectionRef.current,
-          start: 'top 82%',
+          start: 'top 86%',
           once: true,
         },
       });
 
       gsap.from(supportingRef.current, {
-        y: 20,
+        y: 18,
         opacity: 0,
         duration: 0.7,
+        delay: 0.14,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: supportingRef.current || sectionRef.current,
-          start: 'top 88%',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+
+      if (statementsCardRef.current) {
+        gsap.from(statementsCardRef.current, {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: statementsCardRef.current,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      }
+
+      gsap.from(statementRefs.current, {
+        y: 22,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.14,
+        delay: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: statementsCardRef.current || sectionRef.current,
+          start: 'top 85%',
           once: true,
         },
       });
@@ -97,7 +115,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onMeetFamily }) => {
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: pillarRefs.current[0] || sectionRef.current,
-            start: 'top 88%',
+            start: 'top 86%',
             once: true,
           },
         });
@@ -137,7 +155,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onMeetFamily }) => {
             </p>
           </div>
 
-          <div className="about-section__statements">
+          <div ref={statementsCardRef} className="about-section__statements">
             <span
               ref={(el) => {
                 if (el) statementRefs.current[0] = el;

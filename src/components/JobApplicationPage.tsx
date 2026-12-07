@@ -6,6 +6,7 @@ import {
 } from '../services/careersApi';
 import type { Vacancy } from '../types/careers';
 import { ensureGsapRegistered, prefersReducedMotion } from '../utils/gsapSetup';
+import { CustomSelect } from './CustomSelect';
 
 interface JobApplicationPageProps {
   search: string;
@@ -354,20 +355,18 @@ export const JobApplicationPage: React.FC<JobApplicationPageProps> = ({
                       className="apply-form__input"
                     />
                   ) : (
-                    <select
+                    <CustomSelect
                       id="apply-position"
-                      required
                       value={position}
-                      onChange={(e) => setPosition(e.target.value)}
-                      className="apply-form__input"
-                    >
-                      <option value="">Select a preferred position</option>
-                      {GENERAL_PREFERRED_POSITIONS.map((p) => (
-                        <option key={p} value={p}>
-                          {p}
-                        </option>
-                      ))}
-                    </select>
+                      placeholder="Select a preferred position"
+                      options={GENERAL_PREFERRED_POSITIONS.map((p) => ({
+                        value: p,
+                        label: p,
+                      }))}
+                      onChange={setPosition}
+                      ariaLabel="Select a preferred position"
+                      variant="form"
+                    />
                   )}
                 </div>
               </div>

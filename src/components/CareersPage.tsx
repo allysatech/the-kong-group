@@ -7,6 +7,7 @@ import {
 } from '../services/careersApi';
 import type { Vacancy } from '../types/careers';
 import { ensureGsapRegistered, prefersReducedMotion } from '../utils/gsapSetup';
+import { CustomSelect } from './CustomSelect';
 import { FadeInImage } from './FadeInImage';
 
 interface CareersPageProps {
@@ -263,53 +264,50 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
             <label htmlFor="careers-brand-filter" className="sr-only">
               Filter by brand
             </label>
-            <select
+            <CustomSelect
               id="careers-brand-filter"
               value={brandFilter}
-              onChange={(e) => setBrandFilter(e.target.value)}
-              className="careers-filter-select"
-            >
-              <option value="">All brands</option>
-              {brandOptions.map((brand) => (
-                <option key={brand} value={brand}>
-                  {brand}
-                </option>
-              ))}
-            </select>
+              placeholder="All brands"
+              options={brandOptions.map((brand) => ({
+                value: brand,
+                label: brand,
+              }))}
+              onChange={setBrandFilter}
+              ariaLabel="Filter by brand"
+              variant="filter"
+            />
 
             <label htmlFor="careers-location-filter" className="sr-only">
               Filter by outlet location
             </label>
-            <select
+            <CustomSelect
               id="careers-location-filter"
               value={locationFilter}
-              onChange={(e) => setLocationFilter(e.target.value)}
-              className="careers-filter-select"
-            >
-              <option value="">All locations</option>
-              {locationOptions.map((loc) => (
-                <option key={loc} value={loc}>
-                  {loc}
-                </option>
-              ))}
-            </select>
+              placeholder="All locations"
+              options={locationOptions.map((loc) => ({
+                value: loc,
+                label: loc,
+              }))}
+              onChange={setLocationFilter}
+              ariaLabel="Filter by outlet location"
+              variant="filter"
+            />
 
             <label htmlFor="careers-type-filter" className="sr-only">
               Filter by employment type
             </label>
-            <select
+            <CustomSelect
               id="careers-type-filter"
               value={typeFilter}
-              onChange={(e) => setTypeFilter(e.target.value)}
-              className="careers-filter-select"
-            >
-              <option value="">Employment type</option>
-              {EMPLOYMENT_TYPES.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
+              placeholder="Employment type"
+              options={EMPLOYMENT_TYPES.map((t) => ({
+                value: t,
+                label: t,
+              }))}
+              onChange={setTypeFilter}
+              ariaLabel="Filter by employment type"
+              variant="filter"
+            />
           </div>
 
           <div className="careers-list-meta">

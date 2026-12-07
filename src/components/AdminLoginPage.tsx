@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { CRM_DASHBOARD_URL } from '../data/brands';
 import {
   getStoredAdminSession,
   loginAdmin,
@@ -68,15 +67,6 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
         >
           ← Back to Website
         </button>
-
-        <a
-          href={CRM_DASHBOARD_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="admin-portal__pill-btn"
-        >
-          CRM Dashboard ↗
-        </a>
       </header>
 
       <main className="admin-login-shell" aria-labelledby="admin-login-heading">
@@ -93,8 +83,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
           ADMIN PORTAL
         </h1>
         <p className="admin-login-shell__sub">
-          Authorised sign-in for managing published vacancies, candidate
-          applications, and confidential resumes.
+          Authorised sign-in for managing career vacancies across The Kong Group.
         </p>
 
         <form className="admin-login-shell__form" onSubmit={handleSubmit} noValidate>

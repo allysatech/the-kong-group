@@ -13,6 +13,7 @@ interface CustomSelectProps {
   onChange: (value: string) => void;
   ariaLabel: string;
   variant?: 'filter' | 'form';
+  allowEmpty?: boolean;
 }
 
 export const CustomSelect: React.FC<CustomSelectProps> = ({
@@ -23,6 +24,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   onChange,
   ariaLabel,
   variant = 'filter',
+  allowEmpty = true,
 }) => {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -30,8 +32,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   const listboxId = useId();
 
   const allOptions = useMemo<CustomSelectOption[]>(
-    () => [{ value: '', label: placeholder }, ...options],
-    [placeholder, options]
+    () => (allowEmpty ? [{ value: '', label: placeholder }, ...options] : options),
+    [allowEmpty, placeholder, options]
   );
 
   const selectedOption = allOptions.find((opt) => opt.value === value);

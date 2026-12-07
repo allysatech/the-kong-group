@@ -5,8 +5,6 @@ export const AboutSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const introRef = useRef<HTMLParagraphElement>(null);
-  const statementsCardRef = useRef<HTMLDivElement>(null);
-  const statementRefs = useRef<HTMLSpanElement[]>([]);
   const supportingRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -31,7 +29,7 @@ export const AboutSection: React.FC = () => {
         y: 20,
         opacity: 0,
         duration: 0.7,
-        delay: 0.08,
+        delay: 0.1,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -45,42 +43,12 @@ export const AboutSection: React.FC = () => {
         y: 18,
         opacity: 0,
         duration: 0.7,
-        delay: 0.14,
+        delay: 0.18,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: supportingRef.current || sectionRef.current,
-          start: 'top 86%',
-          once: true,
-        },
-      });
-
-      if (statementsCardRef.current) {
-        gsap.from(statementsCardRef.current, {
-          y: 24,
-          opacity: 0,
-          duration: 0.75,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: statementsCardRef.current,
-            start: 'top 85%',
-            once: true,
-          },
-        });
-      }
-
-      gsap.from(statementRefs.current, {
-        y: 22,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.14,
-        delay: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: statementsCardRef.current || sectionRef.current,
-          start: 'top 85%',
+          start: 'top 88%',
           once: true,
         },
       });
@@ -97,56 +65,28 @@ export const AboutSection: React.FC = () => {
       aria-labelledby="about-heading"
     >
       <div className="about-section__inner">
-        <div className="about-section__top">
-          <div className="about-section__copy-col">
-            <h2
-              id="about-heading"
-              ref={headingRef}
-              className="about-section__heading"
-            >
-              ABOUT US
-            </h2>
+        <h2
+          id="about-heading"
+          ref={headingRef}
+          className="about-section__heading"
+        >
+          ABOUT US
+        </h2>
 
-            <p ref={introRef} className="about-section__intro">
-              The Kong Group is a Malaysian lifestyle, food and beverage group
-              bringing together distinctive dining concepts and memorable
-              experiences.
-            </p>
+        <p ref={introRef} className="about-section__intro">
+          The Kong Group is a Malaysian lifestyle, food and beverage group
+          bringing together distinctive dining concepts and memorable
+          experiences.
+        </p>
 
-            <p ref={supportingRef} className="about-section__supporting">
-              Kingu Kongu, Lucky Kong, Kingu Ramen and Double Cheese Please.
-              Different personalities. A shared place at the table.
-            </p>
-          </div>
-
-          <div ref={statementsCardRef} className="about-section__statements">
-            <span
-              ref={(el) => {
-                if (el) statementRefs.current[0] = el;
-              }}
-              className="about-section__statement about-section__statement--red"
-            >
-              GOOD FOOD.
-            </span>
-            <span
-              ref={(el) => {
-                if (el) statementRefs.current[1] = el;
-              }}
-              className="about-section__statement about-section__statement--blue"
-            >
-              GOOD COMPANY.
-            </span>
-            <span
-              ref={(el) => {
-                if (el) statementRefs.current[2] = el;
-              }}
-              className="about-section__statement about-section__statement--red"
-            >
-              ONE KONG FAMILY
-              <span className="about-section__final-dot">.</span>
-            </span>
-          </div>
-        </div>
+        <p ref={supportingRef} className="about-section__supporting">
+          <span className="about-section__supporting-line">
+            Kingu Kongu, Lucky Kong, Kingu Ramen and Double Cheese Please.
+          </span>
+          <span className="about-section__supporting-line">
+            Different personalities. A shared place at the table.
+          </span>
+        </p>
       </div>
     </section>
   );

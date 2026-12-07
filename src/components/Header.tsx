@@ -126,6 +126,8 @@ export const Header: React.FC<HeaderProps> = ({
     ? '/assets/logo/the-kong-group-logo.png'
     : '/assets/logo/the-kong-group-logo-white.png';
 
+  const showLogoOnDesktop = currentPath.startsWith('/careers') || scrolled;
+
   return (
     <header
       className={`glass-nav${scrolled ? ' glass-nav--scrolled' : ''}${
@@ -137,7 +139,9 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="glass-nav__desktop-row">
         <a
           href="/"
-          className="glass-nav__brand-slot glass-nav__brand-slot--visible"
+          className={`glass-nav__brand-slot${
+            showLogoOnDesktop ? ' glass-nav__brand-slot--visible' : ''
+          }`}
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/', 'home');
@@ -146,8 +150,8 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <img
             src={logoSrc}
-            width={807}
-            height={487}
+            width={1024}
+            height={616}
             alt="The Kong Group"
             className="glass-nav__logo"
             decoding="sync"
@@ -207,8 +211,8 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <img
             src={logoSrc}
-            width={807}
-            height={487}
+            width={1024}
+            height={616}
             alt="The Kong Group"
             className="glass-nav__logo glass-nav__logo--mobile"
             decoding="sync"

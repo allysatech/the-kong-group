@@ -718,13 +718,20 @@ textarea:focus-visible {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 20px;
+}
+
+.brands-section__grid > [role='listitem'] {
+  display: flex;
 }
 
 .brand-glass-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  height: 100%;
   border-radius: 14px;
   background: linear-gradient(
     155deg,
@@ -833,7 +840,7 @@ textarea:focus-visible {
 
 .brand-glass-card__title {
   font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: clamp(16px, 1.45vw, 20px);
   line-height: 1.15;
   letter-spacing: 0.06em;
   text-transform: uppercase;

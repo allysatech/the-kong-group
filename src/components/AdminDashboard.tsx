@@ -17,7 +17,6 @@ import type {
 import { CustomSelect } from './CustomSelect';
 
 interface AdminDashboardProps {
-  adminEmail: string;
   onSignedOut: () => void;
   onBackHome: () => void;
 }
@@ -39,7 +38,6 @@ const STATUS_OPTIONS: { value: VacancyStatus; label: string }[] = [
 ];
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({
-  adminEmail,
   onSignedOut,
   onBackHome,
 }) => {
@@ -170,9 +168,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           >
             ← Back to Website
           </button>
-          <span style={{ fontSize: '13px', opacity: 0.75 }}>
-            Signed in as <strong>{adminEmail}</strong>
-          </span>
         </div>
 
         <div className="admin-portal__topbar-left">

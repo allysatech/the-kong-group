@@ -17,7 +17,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
     existingSession.authenticated ? existingSession.email : null
   );
 
-  const [email, setEmail] = useState('allysa.techaf@gmail.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -26,7 +26,6 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
   if (authenticatedEmail) {
     return (
       <AdminDashboard
-        adminEmail={authenticatedEmail}
         onSignedOut={() => setAuthenticatedEmail(null)}
         onBackHome={onBackHome}
       />

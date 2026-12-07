@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AVAILABLE_BRANDS,
   createAdminVacancy,
@@ -19,6 +19,12 @@ import { CustomSelect } from './CustomSelect';
 interface AdminDashboardProps {
   onSignedOut: () => void;
   onBackHome: () => void;
+}
+
+interface ToastState {
+  id: number;
+  message: string;
+  exiting: boolean;
 }
 
 const EMPTY_FORM: VacancyInput = {
@@ -43,7 +49,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 }) => {
   const [vacancies, setVacancies] = useState<Vacancy[]>([]);
   const [loading, setLoading] = useState(true);
-  const [feedback, setFeedback] = useState('');
+  const [toast, setToast] = useState<ToastState | null>(null);
 
   // Vacancy create/edit state
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -51,13 +57,53 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [requirementsText, setRequirementsText] = useState('');
   const [savingVacancy, setSavingVacancy] = useState(false);
 
+  const fadeTimerRef = useRef<number | null>(null);
+  const clearTimerRef = useRef<number | null>(null);
+
+  const clearToastTimers = () => {
+    if (fadeTimerRef.current !== null) {
+      window.clearTimeout(fadeTimerRef.current);
+      fadeTimerRef.current = null;
+    }
+    if (clearTimerRef.current !== null) {
+      window.clearTimeout(clearTimerRef.current);
+      clearTimerRef.current = null;
+    }
+  };
+
+  const dismissFeedback = () => {
+    clearToastTimers();
+    setToast((prev) => (prev ? { ...prev, exiting: true } : null));
+    clearTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      clearTimerRef.current = null;
+    }, 450);
+  };
+
+  const showFeedback = (message: string) => {
+    clearToastTimers();
+    setToast({ id: Date.now(), message, exiting: false });
+    fadeTimerRef.current = window.setTimeout(() => {
+      setToast((prev) => (prev ? { ...prev, exiting: true } : null));
+      fadeTimerRef.current = null;
+    }, 3200);
+    clearTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      clearTimerRef.current = null;
+    }, 3650);
+  };
+
+  useEffect(() => {
+    return () => clearToastTimers();
+  }, []);
+
   const loadVacancies = async () => {
     setLoading(true);
     try {
       const list = await fetchAdminVacancies();
       setVacancies(list);
     } catch (err) {
-      setFeedback(
+      showFeedback(
         err instanceof Error ? err.message : 'Unable to refresh career vacancies.'
       );
     } finally {
@@ -97,13 +143,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   const handleVacancySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formState.title.trim() || !formState.outlet_location.trim()) {
-      setFeedback('Position title and outlet location are required.');
+    const cleanTitle = formState.title.trim();
+    const cleanLocation = formState.outlet_location.trim();
+    if (!cleanTitle || !cleanLocation) {
+      showFeedback('Position title and outlet location are required.');
       return;
     }
 
     setSavingVacancy(true);
-    setFeedback('');
     const parsedReqs = requirementsText
       .split(/\r?\n/)
       .map((line) => line.trim())
@@ -112,19 +159,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     try {
       const payload: VacancyInput = {
         ...formState,
+        title: cleanTitle,
+        outlet_location: cleanLocation,
         requirements: parsedReqs,
       };
       if (editingId) {
         await updateAdminVacancy(editingId, payload);
-        setFeedback(`Updated vacancy "${payload.title}".`);
+        showFeedback(`Updated vacancy "${cleanTitle}".`);
       } else {
         await createAdminVacancy(payload);
-        setFeedback(`Created vacancy "${payload.title}" (${payload.status}).`);
+        showFeedback(`Created vacancy "${cleanTitle}" (${payload.status}).`);
       }
       resetForm();
       await loadVacancies();
     } catch (err) {
-      setFeedback(
+      showFeedback(
         err instanceof Error ? err.message : 'Failed to save vacancy.'
       );
     } finally {
@@ -135,10 +184,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const handleToggleStatus = async (v: Vacancy, nextStatus: VacancyStatus) => {
     try {
       await updateAdminVacancy(v.id, { status: nextStatus });
-      setFeedback(`Vacancy "${v.title}" marked as ${nextStatus}.`);
+      showFeedback(`Vacancy "${v.title.trim()}" marked as ${nextStatus}.`);
       await loadVacancies();
     } catch (err) {
-      setFeedback(
+      showFeedback(
         err instanceof Error ? err.message : 'Unable to update vacancy status.'
       );
     }
@@ -148,10 +197,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     try {
       await deleteAdminVacancy(v.id);
       if (editingId === v.id) resetForm();
-      setFeedback(`Deleted vacancy "${v.title}".`);
+      showFeedback(`Deleted vacancy "${v.title.trim()}".`);
       await loadVacancies();
     } catch (err) {
-      setFeedback(
+      showFeedback(
         err instanceof Error ? err.message : 'Unable to delete vacancy.'
       );
     }
@@ -194,16 +243,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {vacancies.length} {vacancies.length === 1 ? 'Vacancy' : 'Vacancies'}
           </span>
         </div>
-
-        {feedback && (
-          <div
-            className="admin-panel-card"
-            style={{ padding: '14px 20px', marginBottom: '20px' }}
-            role="status"
-          >
-            {feedback}
-          </div>
-        )}
 
         {/* Create / Edit Vacancy Panel */}
         <section className="admin-panel-card" aria-label="Vacancy editor">
@@ -491,6 +530,25 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           )}
         </section>
       </main>
+
+      {toast && (
+        <div
+          key={toast.id}
+          role="status"
+          aria-live="polite"
+          className={`admin-toast${toast.exiting ? ' admin-toast--exiting' : ''}`}
+        >
+          <span>{toast.message}</span>
+          <button
+            type="button"
+            aria-label="Dismiss notification"
+            className="admin-toast__close"
+            onClick={dismissFeedback}
+          >
+            ×
+          </button>
+        </div>
+      )}
     </div>
   );
 };

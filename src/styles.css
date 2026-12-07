@@ -606,6 +606,35 @@ textarea:focus-visible {
   display: block;
 }
 
+.about-section__statements {
+  margin-top: clamp(32px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.about-section__statement {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.about-section__statement--red {
+  color: var(--color-red);
+}
+
+.about-section__statement--blue {
+  color: var(--color-blue);
+}
+
+.about-section__final-dot {
+  color: var(--color-black);
+}
+
 /* ==========================================================================
    5. SECTION 03 — KONG FAMILY (#000000)
    ========================================================================== */
@@ -2317,6 +2346,16 @@ select.apply-form__input {
   .about-section__supporting {
     font-size: 13.5px;
     max-width: 310px;
+  }
+
+  .about-section__statements {
+    margin-top: 28px;
+    gap: 4px;
+  }
+
+  .about-section__statement {
+    font-size: clamp(24px, 7vw, 34px);
+    letter-spacing: 0.06em;
   }
 
   /* Mobile Kong Family 2x2 Grid */

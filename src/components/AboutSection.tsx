@@ -6,6 +6,8 @@ export const AboutSection: React.FC = () => {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const introRef = useRef<HTMLParagraphElement>(null);
   const supportingRef = useRef<HTMLParagraphElement>(null);
+  const statementsRef = useRef<HTMLDivElement>(null);
+  const statementRefs = useRef<HTMLSpanElement[]>([]);
 
   useEffect(() => {
     if (prefersReducedMotion() || !sectionRef.current) return;
@@ -52,6 +54,20 @@ export const AboutSection: React.FC = () => {
           once: true,
         },
       });
+
+      gsap.from(statementRefs.current, {
+        y: 20,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: statementsRef.current || sectionRef.current,
+          start: 'top 88%',
+          once: true,
+        },
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -87,6 +103,34 @@ export const AboutSection: React.FC = () => {
             Different personalities. A shared place at the table.
           </span>
         </p>
+
+        <div ref={statementsRef} className="about-section__statements">
+          <span
+            ref={(el) => {
+              if (el) statementRefs.current[0] = el;
+            }}
+            className="about-section__statement about-section__statement--red"
+          >
+            GOOD FOOD.
+          </span>
+          <span
+            ref={(el) => {
+              if (el) statementRefs.current[1] = el;
+            }}
+            className="about-section__statement about-section__statement--blue"
+          >
+            GOOD COMPANY.
+          </span>
+          <span
+            ref={(el) => {
+              if (el) statementRefs.current[2] = el;
+            }}
+            className="about-section__statement about-section__statement--red"
+          >
+            ONE KONG FAMILY
+            <span className="about-section__final-dot">.</span>
+          </span>
+        </div>
       </div>
     </section>
   );
